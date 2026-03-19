@@ -14,6 +14,11 @@ create table public.projects (
   updated_at timestamptz not null default now()
 );
 
+-- profiles FK (author join 용)
+alter table public.projects
+  add constraint projects_user_id_profiles_fkey
+  foreign key (user_id) references public.profiles (id) on delete cascade;
+
 -- FK 인덱스 (CASCADE 및 JOIN 성능)
 create index projects_user_id_idx on public.projects (user_id);
 -- 최신순 정렬 인덱스
