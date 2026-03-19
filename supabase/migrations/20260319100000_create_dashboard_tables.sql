@@ -113,11 +113,17 @@ create policy "upvotes_select_policy"
   on public.upvotes for select
   using (true);
 
--- 인증 사용자만 업보트 (본인 프로젝트 제외는 서비스 레이어에서 처리)
+-- 인증 사용자만 업보트 (본인 프로젝트 DB 레벨 차단)
 create policy "upvotes_insert_policy"
   on public.upvotes for insert
   to authenticated
-  with check ((select auth.uid()) = user_id);
+  with check (
+    (select auth.uid()) = user_id
+    and not exists (
+      select 1 from public.projects
+      where id = project_id and user_id = (select auth.uid())
+    )
+  );
 
 -- 본인만 업보트 취소
 create policy "upvotes_delete_policy"
@@ -186,13 +192,13 @@ create policy "screenshots_objects_select_policy"
   on storage.objects for select
   using (bucket_id = 'screenshots');
 
--- 인증 사용자만 업로드
+-- 인증 사용자만 업로드 (경로 첫 번째 폴더 = user_id 강제)
 create policy "screenshots_objects_insert_policy"
   on storage.objects for insert
   to authenticated
   with check (
     bucket_id = 'screenshots'
-    and (select auth.uid()) is not null
+    and (storage.foldername(name))[1] = (select auth.uid())::text
   );
 
 -- 본인이 업로드한 파일만 삭제

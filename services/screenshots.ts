@@ -67,7 +67,13 @@ export async function deleteScreenshot(screenshotId: number): Promise<boolean> {
   if (error) return false
 
   // Storage에서 파일 삭제
-  await supabase.storage.from(BUCKET).remove([screenshot.storage_path])
+  const { error: storageError } = await supabase.storage
+    .from(BUCKET)
+    .remove([screenshot.storage_path])
+
+  if (storageError) {
+    console.error('[screenshots] Storage 파일 삭제 실패:', screenshot.storage_path, storageError)
+  }
 
   return true
 }
