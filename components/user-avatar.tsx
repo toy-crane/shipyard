@@ -1,3 +1,5 @@
+import { getInitials } from '@/lib/utils'
+
 function hashCode(str: string): number {
   let hash = 0
   for (let i = 0; i < str.length; i++) {
@@ -16,16 +18,6 @@ const COLORS = [
 function getColorFromName(name: string): string {
   const index = Math.abs(hashCode(name)) % COLORS.length
   return COLORS[index]
-}
-
-function getInitials(name: string): string {
-  return name
-    .split(' ')
-    .filter(Boolean)
-    .map((part) => part[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase()
 }
 
 export function UserAvatar({

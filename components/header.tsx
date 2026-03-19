@@ -16,17 +16,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { createClient } from '@/lib/supabase/client'
-
-function getInitials(name: string | null): string {
-  if (!name) return 'U'
-  return name
-    .split(' ')
-    .filter(Boolean)
-    .map((part) => part[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase()
-}
+import { getInitials } from '@/lib/utils'
 
 interface HeaderProps {
   user: {

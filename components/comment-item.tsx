@@ -6,17 +6,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { deleteCommentAction } from '@/app/actions/comments'
 import type { CommentWithAuthor } from '@/services/comments'
-
-function getInitials(name: string | null): string {
-  if (!name) return 'U'
-  return name
-    .split(' ')
-    .filter(Boolean)
-    .map((p) => p[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase()
-}
+import { getInitials } from '@/lib/utils'
 
 interface CommentItemProps {
   comment: CommentWithAuthor

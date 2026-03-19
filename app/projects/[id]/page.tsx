@@ -4,7 +4,8 @@ import { ExternalLinkIcon, PencilIcon } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 import { getProjectById } from '@/services/projects'
 import { getComments } from '@/services/comments'
-import { getScreenshotUrl } from '@/services/screenshots'
+import { getScreenshotUrl, getInitials } from '@/lib/utils'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import {
   Breadcrumb,
   BreadcrumbList,
@@ -66,6 +67,15 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             <div>
               <h1 className="text-lg font-bold">{project.title}</h1>
               <div className="flex items-center gap-3 mt-1">
+                {project.author && (
+                  <div className="flex items-center gap-1">
+                    <Avatar className="size-6">
+                      <AvatarImage src={project.author.avatar_url ?? undefined} alt={project.author.full_name ?? '사용자'} />
+                      <AvatarFallback className="text-xs">{getInitials(project.author.full_name)}</AvatarFallback>
+                    </Avatar>
+                    <span className="text-xs">{project.author.full_name}</span>
+                  </div>
+                )}
                 <span className="text-xs text-muted-foreground">
                   {new Date(project.created_at).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' })}
                 </span>

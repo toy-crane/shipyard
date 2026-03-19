@@ -78,7 +78,5 @@ export async function deleteScreenshot(screenshotId: number): Promise<boolean> {
   return true
 }
 
-export function getScreenshotUrl(storagePath: string): string {
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!
-  return `${supabaseUrl}/storage/v1/object/public/${BUCKET}/${storagePath}`
-}
+// Re-exported from lib/utils for backwards compatibility
+export { getScreenshotUrl } from '@/lib/utils'

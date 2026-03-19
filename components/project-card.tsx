@@ -2,7 +2,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ChevronUpIcon, MessageSquareIcon } from 'lucide-react'
 import type { ProjectWithMeta } from '@/services/projects'
-import { getScreenshotUrl } from '@/services/screenshots'
+import { getScreenshotUrl, getInitials } from '@/lib/utils'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 
 function formatDate(dateStr: string): string {
   const date = new Date(dateStr)
@@ -11,13 +12,14 @@ function formatDate(dateStr: string): string {
 
 interface ProjectCardProps {
   project: ProjectWithMeta
-  authorName?: string | null
   actions?: React.ReactNode
 }
 
-export function ProjectCard({ project, authorName, actions }: ProjectCardProps) {
+export function ProjectCard({ project, actions }: ProjectCardProps) {
   const thumbnail = project.screenshots?.[0]
   const thumbnailUrl = thumbnail ? getScreenshotUrl(thumbnail.storage_path) : null
+  const authorName = project.author?.full_name ?? null
+  const authorAvatarUrl = project.author?.avatar_url ?? null
 
   return (
     <div className="border rounded-lg overflow-hidden bg-background">
@@ -53,7 +55,13 @@ export function ProjectCard({ project, authorName, actions }: ProjectCardProps) 
             )}
             <div className="flex items-center gap-3 mt-2">
               {authorName && (
-                <span className="text-xs text-muted-foreground">{authorName}</span>
+                <div className="flex items-center gap-1">
+                  <Avatar className="size-5">
+                    <AvatarImage src={authorAvatarUrl ?? undefined} alt={authorName} />
+                    <AvatarFallback className="text-[10px]">{getInitials(authorName)}</AvatarFallback>
+                  </Avatar>
+                  <span className="text-xs text-muted-foreground">{authorName}</span>
+                </div>
               )}
               <span className="text-xs text-muted-foreground">
                 {formatDate(project.created_at)}

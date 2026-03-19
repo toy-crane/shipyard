@@ -9,11 +9,17 @@ export type Comment = Database['public']['Tables']['comments']['Row']
 
 export type SortBy = 'latest' | 'upvotes' | 'comments'
 
+export interface ProjectAuthor {
+  full_name: string | null
+  avatar_url: string | null
+}
+
 export interface ProjectWithMeta extends Project {
   upvote_count: number
   comment_count: number
   screenshots: Screenshot[]
   is_upvoted?: boolean
+  author: ProjectAuthor | null
 }
 
 export async function getProjects({
@@ -28,6 +34,7 @@ export async function getProjects({
     .select(
       `
       *,
+      author:profiles(full_name, avatar_url),
       screenshots:project_screenshots(id, storage_path, display_order, created_at, project_id),
       upvote_count:upvotes(count),
       comment_count:comments(count)
@@ -43,6 +50,7 @@ export async function getProjects({
     upvote_count: (row.upvote_count as unknown as { count: number }[])[0]?.count ?? 0,
     comment_count: (row.comment_count as unknown as { count: number }[])[0]?.count ?? 0,
     screenshots: row.screenshots as Screenshot[],
+    author: (row.author as unknown as ProjectAuthor | null) ?? null,
   }))
 
   if (sortBy === 'upvotes') {
@@ -68,6 +76,7 @@ export async function getProjectById(
     .select(
       `
       *,
+      author:profiles(full_name, avatar_url),
       screenshots:project_screenshots(id, storage_path, display_order, created_at, project_id),
       upvote_count:upvotes(count),
       comment_count:comments(count)
@@ -95,6 +104,7 @@ export async function getProjectById(
     upvote_count: (data.upvote_count as unknown as { count: number }[])[0]?.count ?? 0,
     comment_count: (data.comment_count as unknown as { count: number }[])[0]?.count ?? 0,
     screenshots: data.screenshots as Screenshot[],
+    author: (data.author as unknown as ProjectAuthor | null) ?? null,
     is_upvoted,
   }
 }
@@ -167,6 +177,7 @@ export async function getMyProjects(userId: string): Promise<ProjectWithMeta[]> 
     .select(
       `
       *,
+      author:profiles(full_name, avatar_url),
       screenshots:project_screenshots(id, storage_path, display_order, created_at, project_id),
       upvote_count:upvotes(count),
       comment_count:comments(count)
@@ -183,5 +194,6 @@ export async function getMyProjects(userId: string): Promise<ProjectWithMeta[]> 
     upvote_count: (row.upvote_count as unknown as { count: number }[])[0]?.count ?? 0,
     comment_count: (row.comment_count as unknown as { count: number }[])[0]?.count ?? 0,
     screenshots: row.screenshots as Screenshot[],
+    author: (row.author as unknown as ProjectAuthor | null) ?? null,
   }))
 }
