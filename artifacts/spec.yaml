@@ -1,0 +1,205 @@
+version: 1
+
+scenarios:
+  # --- 프로젝트 목록 ---
+  - id: "DASH-001"
+    name: "프로젝트 목록 조회"
+    given: "프로젝트 3개가 등록된 메인 페이지"
+    when: "비로그인 사용자가 메인 페이지에 접속한다"
+    then: "카드 3개가 표시되고 각 카드에 제목, 설명, 스크린샷 썸네일, 업보트 수가 표시된다"
+    examples:
+      - input: { projectCount: 3 }
+        expect: { cardCount: 3, cardFields: ["제목", "설명", "썸네일", "업보트 수"] }
+      - input: { projectCount: 0 }
+        expect: { emptyMessage: "등록된 프로젝트가 없습니다" }
+
+  - id: "DASH-002"
+    name: "프로젝트 목록 정렬 - 최신순 기본"
+    given: "프로젝트 A(1일 전 등록), B(2일 전 등록), C(3일 전 등록)가 있는 메인 페이지"
+    when: "메인 페이지에 접속한다"
+    then: "A, B, C 순서로 카드가 표시된다"
+    examples:
+      - input: { sortBy: "최신순" }
+        expect: { order: ["A", "B", "C"] }
+
+  - id: "DASH-003"
+    name: "프로젝트 목록 정렬 - 업보트순"
+    given: "프로젝트 A(업보트 2), B(업보트 5), C(업보트 1)가 있는 메인 페이지"
+    when: "'업보트순' 정렬을 선택한다"
+    then: "B, A, C 순서로 카드가 표시된다"
+    examples:
+      - input: { sortBy: "업보트순" }
+        expect: { order: ["B", "A", "C"] }
+
+  - id: "DASH-004"
+    name: "프로젝트 목록 정렬 - 댓글 많은 순"
+    given: "프로젝트 A(댓글 1), B(댓글 3), C(댓글 0)가 있는 메인 페이지"
+    when: "'댓글 많은 순' 정렬을 선택한다"
+    then: "B, A, C 순서로 카드가 표시된다"
+    examples:
+      - input: { sortBy: "댓글 많은 순" }
+        expect: { order: ["B", "A", "C"] }
+
+  # --- 프로젝트 상세 ---
+  - id: "DASH-005"
+    name: "프로젝트 상세 조회"
+    given: "프로젝트 '나의 첫 프로젝트'가 목록에 표시된 메인 페이지"
+    when: "'나의 첫 프로젝트' 카드를 클릭한다"
+    then: "상세 페이지에 제목, 전체 설명, 스크린샷, 데모 URL 링크, 업보트 버튼, 댓글 목록이 표시된다"
+    examples:
+      - input: { projectTitle: "나의 첫 프로젝트" }
+        expect:
+          title: "나의 첫 프로젝트"
+          description: "Claude Code로 만든 투두앱"
+          demoLink: true
+          upvoteButton: true
+          commentCount: 2
+
+  # --- 프로젝트 등록 ---
+  - id: "DASH-006"
+    name: "프로젝트 등록 성공"
+    given: "로그인한 사용자가 프로젝트 등록 폼을 연 상태"
+    when: "제목 '나의 첫 프로젝트', 설명 'Claude Code로 만든 투두앱', 데모 URL 'https://example.com', 스크린샷 1장을 입력하고 '등록' 버튼을 클릭한다"
+    then: "프로젝트가 등록되고 목록에 '나의 첫 프로젝트' 카드가 표시된다"
+    examples:
+      - input: { title: "나의 첫 프로젝트", description: "Claude Code로 만든 투두앱", demoUrl: "https://example.com", screenshotCount: 1 }
+        expect: { cardVisible: true, cardTitle: "나의 첫 프로젝트" }
+
+  - id: "DASH-007"
+    name: "프로젝트 등록 실패 - 제목 누락"
+    given: "로그인한 사용자가 프로젝트 등록 폼을 연 상태"
+    when: "제목을 비워두고 '등록' 버튼을 클릭한다"
+    then: "'제목을 입력해주세요' 오류 메시지가 표시된다"
+    examples:
+      - input: { title: "", description: "설명 있음" }
+        expect: { errorMessage: "제목을 입력해주세요" }
+
+  - id: "DASH-008"
+    name: "비로그인 사용자 프로젝트 등록 시도"
+    given: "비로그인 사용자가 메인 페이지에 있는 상태"
+    when: "'프로젝트 등록' 버튼을 클릭한다"
+    then: "로그인 페이지로 이동한다"
+    examples:
+      - input: { authenticated: false }
+        expect: { redirectTo: "로그인 페이지" }
+
+  # --- 프로젝트 수정 ---
+  - id: "DASH-009"
+    name: "프로젝트 수정 성공"
+    given: "로그인한 사용자가 본인 프로젝트 '나의 첫 프로젝트' 상세 페이지에 있는 상태"
+    when: "제목을 '수정된 프로젝트'로 변경하고 '저장' 버튼을 클릭한다"
+    then: "상세 페이지와 목록에서 제목이 '수정된 프로젝트'로 표시된다"
+    examples:
+      - input: { newTitle: "수정된 프로젝트" }
+        expect: { cardTitle: "수정된 프로젝트" }
+
+  - id: "DASH-010"
+    name: "타인 프로젝트 수정 버튼 미표시"
+    given: "로그인한 사용자가 다른 사용자의 프로젝트 상세 페이지에 있는 상태"
+    when: "상세 페이지를 확인한다"
+    then: "'수정' 버튼이 표시되지 않는다"
+    examples:
+      - input: { isOwner: false }
+        expect: { editButton: false }
+
+  # --- 프로젝트 삭제 ---
+  - id: "DASH-011"
+    name: "프로젝트 삭제 성공"
+    given: "로그인한 사용자가 본인 프로젝트 '삭제할 프로젝트' 상세 페이지에 있는 상태"
+    when: "'삭제' 버튼을 클릭하고 확인한다"
+    then: "프로젝트가 목록에서 사라진다"
+    examples:
+      - input: { projectTitle: "삭제할 프로젝트", confirmDelete: true }
+        expect: { cardVisible: false }
+
+  - id: "DASH-012"
+    name: "타인 프로젝트 삭제 버튼 미표시"
+    given: "로그인한 사용자가 다른 사용자의 프로젝트 상세 페이지에 있는 상태"
+    when: "상세 페이지를 확인한다"
+    then: "'삭제' 버튼이 표시되지 않는다"
+    examples:
+      - input: { isOwner: false }
+        expect: { deleteButton: false }
+
+  # --- 업보트 ---
+  - id: "DASH-013"
+    name: "업보트 추가"
+    given: "로그인한 사용자가 업보트하지 않은 타인의 프로젝트(업보트 수 0) 상세 페이지에 있는 상태"
+    when: "업보트 버튼을 클릭한다"
+    then: "업보트 수가 '1'로 표시된다"
+    examples:
+      - input: { currentUpvotes: 0, action: "upvote" }
+        expect: { upvoteCount: 1 }
+
+  - id: "DASH-014"
+    name: "업보트 취소"
+    given: "로그인한 사용자가 이미 업보트한 프로젝트(업보트 수 1) 상세 페이지에 있는 상태"
+    when: "업보트 버튼을 다시 클릭한다"
+    then: "업보트 수가 '0'으로 표시된다"
+    examples:
+      - input: { currentUpvotes: 1, action: "un-upvote" }
+        expect: { upvoteCount: 0 }
+
+  - id: "DASH-015"
+    name: "본인 프로젝트 업보트 불가"
+    given: "로그인한 사용자가 본인 프로젝트 상세 페이지에 있는 상태"
+    when: "상세 페이지를 확인한다"
+    then: "업보트 버튼이 비활성화되거나 표시되지 않는다"
+    examples:
+      - input: { isOwner: true }
+        expect: { upvoteActionBlocked: true }
+
+  - id: "DASH-016"
+    name: "비로그인 사용자 업보트 시도"
+    given: "비로그인 사용자가 프로젝트 상세 페이지에 있는 상태"
+    when: "업보트 버튼을 클릭한다"
+    then: "로그인 페이지로 이동한다"
+    examples:
+      - input: { authenticated: false }
+        expect: { redirectTo: "로그인 페이지" }
+
+  # --- 댓글 ---
+  - id: "DASH-017"
+    name: "댓글 작성 성공"
+    given: "로그인한 사용자가 프로젝트 상세 페이지에서 댓글 입력란에 '정말 멋진 프로젝트네요!'를 입력한 상태"
+    when: "댓글 '제출' 버튼을 클릭한다"
+    then: "댓글 목록에 '정말 멋진 프로젝트네요!'와 작성자 이름이 표시된다"
+    examples:
+      - input: { commentText: "정말 멋진 프로젝트네요!" }
+        expect: { commentVisible: true, commentText: "정말 멋진 프로젝트네요!", authorName: true }
+
+  - id: "DASH-018"
+    name: "빈 댓글 제출 방지"
+    given: "로그인한 사용자가 프로젝트 상세 페이지에서 댓글 입력란이 비어 있는 상태"
+    when: "댓글 '제출' 버튼을 클릭한다"
+    then: "댓글이 추가되지 않는다"
+    examples:
+      - input: { commentText: "" }
+        expect: { commentAdded: false }
+
+  - id: "DASH-019"
+    name: "비로그인 사용자 댓글 작성 시도"
+    given: "비로그인 사용자가 프로젝트 상세 페이지에 있는 상태"
+    when: "댓글 입력란을 클릭한다"
+    then: "로그인 페이지로 이동한다"
+    examples:
+      - input: { authenticated: false }
+        expect: { redirectTo: "로그인 페이지" }
+
+  - id: "DASH-020"
+    name: "본인 댓글 삭제"
+    given: "로그인한 사용자가 본인이 작성한 댓글 '정말 멋진 프로젝트네요!'가 있는 상세 페이지에 있는 상태"
+    when: "해당 댓글의 '삭제' 버튼을 클릭한다"
+    then: "'정말 멋진 프로젝트네요!' 댓글이 목록에서 사라진다"
+    examples:
+      - input: { commentText: "정말 멋진 프로젝트네요!", isCommentOwner: true }
+        expect: { commentVisible: false }
+
+  - id: "DASH-021"
+    name: "타인 댓글 삭제 버튼 미표시"
+    given: "로그인한 사용자가 다른 사용자의 댓글이 있는 상세 페이지에 있는 상태"
+    when: "댓글 목록을 확인한다"
+    then: "타인의 댓글에는 '삭제' 버튼이 표시되지 않는다"
+    examples:
+      - input: { isCommentOwner: false }
+        expect: { deleteButton: false }
