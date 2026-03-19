@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
+import { isLocalUrl } from '@/lib/utils'
 import { type CarouselApi } from '@/components/ui/carousel'
 import {
   Carousel,
@@ -48,6 +49,7 @@ export function ScreenshotCarousel({ urls, title }: ScreenshotCarouselProps) {
                   alt={`${title} 스크린샷 ${i + 1}`}
                   fill
                   className="object-contain"
+                  unoptimized={isLocalUrl(url)}
                 />
               </div>
             </CarouselItem>
@@ -81,6 +83,7 @@ export function ScreenshotCarousel({ urls, title }: ScreenshotCarouselProps) {
                 width={48}
                 height={32}
                 className="w-full h-full object-cover"
+                unoptimized={isLocalUrl(url)}
               />
             </button>
           ))}

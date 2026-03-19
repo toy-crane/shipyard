@@ -2,7 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { ChevronUpIcon, MessageSquareIcon } from 'lucide-react'
 import type { ProjectWithMeta } from '@/services/projects'
-import { getScreenshotUrl, getInitials } from '@/lib/utils'
+import { getScreenshotUrl, getInitials, isLocalUrl } from '@/lib/utils'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 
 function formatDate(dateStr: string): string {
@@ -36,6 +36,7 @@ export function ProjectCard({ project, actions }: ProjectCardProps) {
               width={192}
               height={128}
               className="w-full h-full object-cover"
+              unoptimized={isLocalUrl(thumbnailUrl)}
             />
           ) : (
             <div className="flex items-center justify-center w-full h-full">
