@@ -148,6 +148,11 @@ create table public.comments (
   updated_at timestamptz not null default now()
 );
 
+-- profiles FK (author join 용)
+alter table public.comments
+  add constraint comments_user_id_profiles_fkey
+  foreign key (user_id) references public.profiles (id) on delete cascade;
+
 -- FK 인덱스
 create index comments_project_id_idx on public.comments (project_id);
 create index comments_user_id_idx on public.comments (user_id);
