@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { ExternalLinkIcon } from 'lucide-react'
+import { ExternalLinkIcon, PencilIcon } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 import { getProjectById } from '@/services/projects'
 import { getComments } from '@/services/comments'
@@ -13,9 +13,11 @@ import {
   BreadcrumbSeparator,
   BreadcrumbPage,
 } from '@/components/ui/breadcrumb'
+import { Button } from '@/components/ui/button'
 import { UpvoteButton } from '@/components/upvote-button'
 import { ScreenshotCarousel } from '@/components/screenshot-carousel'
 import { CommentList } from '@/components/comment-list'
+import { DeleteProjectDialog } from '@/components/delete-project-dialog'
 
 interface PageProps {
   params: Promise<{ id: string }>
@@ -70,12 +72,28 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               </div>
             </div>
 
-            <UpvoteButton
-              projectId={project.id}
-              initialCount={project.upvote_count}
-              initialUpvoted={project.is_upvoted ?? false}
-              disabled={isOwner}
-            />
+            <div className="flex items-center gap-2">
+              {isOwner && (
+                <>
+                  <Button variant="outline" size="sm" asChild>
+                    <Link href={`/projects/${project.id}/edit`}>
+                      <PencilIcon size={14} />
+                      수정
+                    </Link>
+                  </Button>
+                  <DeleteProjectDialog
+                    projectId={project.id}
+                    projectTitle={project.title}
+                  />
+                </>
+              )}
+              <UpvoteButton
+                projectId={project.id}
+                initialCount={project.upvote_count}
+                initialUpvoted={project.is_upvoted ?? false}
+                disabled={isOwner}
+              />
+            </div>
           </div>
 
           {/* Screenshots carousel */}
