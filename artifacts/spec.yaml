@@ -203,3 +203,22 @@ scenarios:
     examples:
       - input: { isCommentOwner: false }
         expect: { deleteButton: false }
+
+  # --- 마이페이지 ---
+  - id: "DASH-022"
+    name: "마이페이지 내 프로젝트 목록"
+    given: "로그인한 사용자가 프로젝트 2개를 등록한 상태"
+    when: "마이페이지에 접속한다"
+    then: "본인이 등록한 프로젝트 2개가 표시되고 각 프로젝트에 수정/삭제 버튼이 표시된다"
+    examples:
+      - input: { myProjectCount: 2 }
+        expect: { cardCount: 2, editButton: true, deleteButton: true }
+
+  - id: "DASH-023"
+    name: "비로그인 사용자 마이페이지 접근"
+    given: "비로그인 사용자가 마이페이지 URL에 접근한 상태"
+    when: "마이페이지를 로드한다"
+    then: "로그인 페이지로 이동한다"
+    examples:
+      - input: { authenticated: false }
+        expect: { redirectTo: "로그인 페이지" }
