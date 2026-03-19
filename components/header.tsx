@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { PlusIcon } from 'lucide-react'
-import { AuroraText } from '@/components/ui/aurora-text'
+import { TypingAnimation } from '@/components/ui/typing-animation'
 import { Button } from '@/components/ui/button'
 import {
   Avatar,
@@ -49,7 +49,7 @@ export function Header({ user }: HeaderProps) {
     <header className="border-b">
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
         <Link href="/" className="flex">
-          <AuroraText className="text-xl font-bold">Shipyard</AuroraText>
+          <TypingAnimation className="text-2xl font-bold">Shipyard</TypingAnimation>
         </Link>
 
         <div className="flex items-center gap-3">

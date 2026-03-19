@@ -43,7 +43,7 @@ export function ScreenshotCarousel({ urls, title }: ScreenshotCarouselProps) {
         <CarouselContent>
           {urls.map((url, i) => (
             <CarouselItem key={i}>
-              <div className="h-64 relative">
+              <div className="h-64 relative p-4">
                 <Image
                   src={url}
                   alt={`${title} 스크린샷 ${i + 1}`}

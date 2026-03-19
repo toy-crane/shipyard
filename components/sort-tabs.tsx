@@ -20,8 +20,7 @@ export function SortTabs({ current }: { current: string }) {
   }
 
   return (
-    <div className="flex items-center gap-2 mb-4">
-      <span className="text-sm text-muted-foreground">정렬:</span>
+    <div className="flex justify-end mb-4">
       <Tabs value={current} onValueChange={handleChange}>
         <TabsList>
           {SORT_OPTIONS.map((opt) => (
