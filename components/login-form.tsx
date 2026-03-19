@@ -12,6 +12,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card'
+import { AuroraText } from '@/components/ui/aurora-text'
 import type { Provider } from '@supabase/supabase-js'
 
 export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRef<'div'>) {
@@ -27,7 +28,7 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
       const { error } = await supabase.auth.signInWithOAuth({
         provider,
         options: {
-          redirectTo: `${window.location.origin}/auth/oauth?next=/protected`,
+          redirectTo: `${window.location.origin}/auth/oauth?next=/`,
         },
       })
 
@@ -39,11 +40,12 @@ export function LoginForm({ className, ...props }: React.ComponentPropsWithoutRe
   }
 
   return (
-    <div className={cn('flex flex-col gap-6', className)} {...props}>
-      <Card>
+    <div className={cn('flex flex-col gap-6 items-center', className)} {...props}>
+      <AuroraText className="text-3xl font-bold">Shipyard</AuroraText>
+      <Card className="w-full">
         <CardHeader>
-          <CardTitle className="text-2xl">Welcome!</CardTitle>
-          <CardDescription>Sign in to your account to continue</CardDescription>
+          <CardTitle className="text-2xl">Shipyard에 로그인</CardTitle>
+          <CardDescription>프로젝트를 공유하고 피드백을 주고받으세요</CardDescription>
         </CardHeader>
         <CardContent className="pt-2">
           <div className="flex flex-col gap-2">

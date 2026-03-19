@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { PlusIcon } from 'lucide-react'
+import { AuroraText } from '@/components/ui/aurora-text'
 import { Button } from '@/components/ui/button'
 import {
   Avatar,
@@ -47,9 +48,8 @@ export function Header({ user }: HeaderProps) {
   return (
     <header className="border-b">
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="flex flex-col">
-          <span className="text-xl font-bold">Shipyard</span>
-          <span className="text-xs text-muted-foreground">Claude Code로 만든 프로젝트 자랑하기</span>
+        <Link href="/" className="flex">
+          <AuroraText className="text-xl font-bold">Shipyard</AuroraText>
         </Link>
 
         <div className="flex items-center gap-3">

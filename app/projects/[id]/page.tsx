@@ -63,7 +63,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       <div className="flex flex-col @md:flex-row gap-6">
         <div className="flex-1 min-w-0">
           {/* Title & Meta */}
-          <div className="flex items-start justify-between mb-4">
+          <div className="flex items-start justify-between mb-6">
             <div>
               <h1 className="text-lg font-bold">{project.title}</h1>
               <div className="flex items-center gap-3 mt-1">
@@ -107,11 +107,13 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </div>
 
           {/* Screenshots carousel */}
-          <ScreenshotCarousel urls={screenshotUrls} title={project.title} />
+          <div className="mb-8">
+            <ScreenshotCarousel urls={screenshotUrls} title={project.title} />
+          </div>
 
           {/* Description */}
           {project.description && (
-            <div className="border rounded-lg p-4 mb-4 bg-background">
+            <div className="border rounded-lg p-4 mb-6 bg-background">
               <h3 className="text-sm font-bold mb-2">설명</h3>
               <p className="text-xs text-muted-foreground whitespace-pre-wrap">{project.description}</p>
             </div>
@@ -119,7 +121,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
           {/* Demo Link */}
           {project.demo_url && (
-            <div className="border rounded-lg p-4 mb-6 bg-background">
+            <div className="border rounded-lg p-4 mb-8 bg-background">
               <a
                 href={project.demo_url}
                 target="_blank"

@@ -23,7 +23,7 @@ export function ProjectList({ projects }: ProjectListProps) {
   }
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col divide-y">
       {projects.map((project) => (
         <ProjectCard key={project.id} project={project} />
       ))}

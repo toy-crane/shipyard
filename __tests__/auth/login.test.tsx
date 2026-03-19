@@ -35,7 +35,7 @@ describe('LoginForm', () => {
     expect(mockSignInWithOAuth).toHaveBeenCalledWith({
       provider: 'google',
       options: expect.objectContaining({
-        redirectTo: expect.stringContaining('/auth/oauth?next=/protected'),
+        redirectTo: expect.stringContaining('/auth/oauth?next=/'),
       }),
     })
   })
@@ -49,7 +49,7 @@ describe('LoginForm', () => {
     expect(mockSignInWithOAuth).toHaveBeenCalledWith({
       provider: 'github',
       options: expect.objectContaining({
-        redirectTo: expect.stringContaining('/auth/oauth?next=/protected'),
+        redirectTo: expect.stringContaining('/auth/oauth?next=/'),
       }),
     })
   })
